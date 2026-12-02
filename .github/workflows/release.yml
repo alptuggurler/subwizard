@@ -27,6 +27,14 @@ jobs:
           choco install innosetup --no-progress -y
           $version = (uv run python -c "import subwizard; print(subwizard.__version__)").Trim()
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" installer\subwizard.iss
+      # Manual runs (Actions -> release -> Run workflow) keep the files on the run page.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SubWizard-windows
+          path: |
+            dist/SubWizard-*-setup.exe
+            dist/SubWizard-*-portable.zip
+          retention-days: 14
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
