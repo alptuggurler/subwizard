@@ -2,8 +2,10 @@
 The WinRT calls themselves only run on Windows."""
 
 import logging
+import sys
 
 import numpy as np
+import pytest
 
 from subwizard.config import AppConfig
 from subwizard.platform.windows.ocr_winrt import fit, line_box, to_bgra
@@ -33,6 +35,7 @@ def test_line_box_unions_words_and_undoes_scaling():
     assert line_box([], 1.0) == (0, 0, 0, 0)
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows OCR is really there on Windows")
 def test_windows_engine_falls_back_to_rapidocr_off_windows(caplog):
     from subwizard.ocr.worker import build_ocr
 
